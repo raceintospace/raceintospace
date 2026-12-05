@@ -232,6 +232,7 @@ void ClrFut(char plr, char pad)
  */
 int AsnCrew(char plr, int missionCode, char pad, char part)
 {
+    CAT_INFO(future, "->AsnCrew()");
     std::string oldKeyHelpText = keyHelpText;
     keyHelpText = "k200";
 
@@ -239,8 +240,8 @@ int AsnCrew(char plr, int missionCode, char pad, char part)
     // since preceding call to SecondHard sets Men, Prog fields,
     // any previous astronaut crews can't be unassigned - the
     // Men & Prog fields may be different from when they were assigned.
-    if (Data->P[plr].Future[pad].PCrew > 0 ||
-        Data->P[plr].Future[pad].BCrew > 0) {
+    if (Data->P[plr].Future[pad].PCrew > 0
+        || Data->P[plr].Future[pad].BCrew > 0) {
         CAT_ERROR(future, "AsnCrew(plr = %d, pad = %d, part = %d) "
                 "is setting new crew before old crew PCrew = %d, "
                 "BCrew = %d has been unassigned",
@@ -250,6 +251,7 @@ int AsnCrew(char plr, int missionCode, char pad, char part)
 
     int prg = Data->P[plr].Future[pad].Prog;
     int count = AvailableCrewsCount(plr, prg);
+    CAT_INFO(future, "crews count detected = %i", count);
 
     if (count < 2 && !options.feat_no_backup) {
         keyHelpText = oldKeyHelpText;
