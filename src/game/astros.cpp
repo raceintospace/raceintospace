@@ -23,6 +23,7 @@
 
 #include "data.h"
 #include "game_main.h"
+#include "logging.h"
 #include "options.h"
 
 
@@ -42,9 +43,11 @@ int AvailableCrewsCount(int plr, int program)
         if (commanderIndex == 0) continue;
         
         const Astros& commander  = Data->P[plr].Pool[commanderIndex - 1];
+        CAT_INFO(future, "crew %i commander stats: Prime = %i, Moved = %i", i, commander.Prime, commander.Moved);
 
-        if (commander.Prime == 0 &&
-            (options.feat_no_cTraining != 0 || commander.Moved == 0)) {
+        if (commander.Prime == 0
+            && (options.feat_no_cTraining != 0
+               || commander.Moved == 0)) {
             count++;
         }
     }
